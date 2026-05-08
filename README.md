@@ -1,53 +1,108 @@
-# React + TypeScript + Vite
+# 🏥 Sistema de Gestión Clínica - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend de la plataforma de gestión integral para clínicas odontológicas, construido con React, TypeScript y Vite.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 18+** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool & dev server (HMR)
+- **Tailwind CSS** - Styling
+- **TanStack Query (React Query)** - Data fetching & caching
+- **React Hook Form** - Form management
+- **Zod** - Schema validation
+- **Axios** - HTTP client
+- **React Router** - Client-side routing
+- **Zustand** - State management
+- **Lucide React** - Icon library
 
-## React Compiler
+## 📋 Requisitos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 16+
+- npm o yarn
 
-## Expanding the ESLint configuration
+## ⚙️ Instalación
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Instalar dependencias
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Crear archivo .env (opcional, por defecto usa localhost:3000)
+# VITE_API_BASE_URL=http://localhost:3000/api/v1
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🏃 Comandos Disponibles
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
+```bash
+# Desarrollo (inicia en http://localhost:5173)
+npm run dev
+
+# Build para producción
+npm run build
+
+# Vista previa de build
+npm run preview
+
+# Lint
+npm run lint
+```
+
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── api/              # Configuración de cliente HTTP (Axios)
+├── core/             # Lógica central (auth, RBAC, routing)
+│   ├── auth/         # Store de autenticación y JWT
+│   ├── layout/       # Layouts globales
+│   ├── rbac/         # Control de acceso basado en roles
+│   └── routing/      # Configuración de rutas
+├── modules/          # Features de la aplicación (feature-based)
+│   ├── auth/         # Módulo de autenticación
+│   └── [otros]/      # Otros módulos funcionales
+├── shared/           # Componentes y utilidades reutilizables
+│   ├── components/   # Componentes UI compartidos
+│   ├── hooks/        # Custom hooks
+│   └── utils/        # Utilidades
+├── router/           # Configuración de rutas principales
+├── App.tsx           # Componente raíz
+└── main.tsx          # Punto de entrada
+```
+
+## 🔐 Autenticación
+
+- JWT con access y refresh tokens
+- Store centralizado con Zustand
+- Persistencia en localStorage
+- Refresh automático de tokens
+- Guard de rutas con React Router
+
+## 🎨 Componentes Reutilizables
+
+Los componentes UI compartidos están en `src/shared/components/ui/` y son utilizados en los módulos específicos.
+
+## 🔗 Conexión con Backend
+
+- **Base URL**: `http://localhost:3000/api/v1` (configurable)
+- **CORS**: Habilitado en desarrollo
+- **Headers**: `Content-Type`, `Authorization`
+
+Ver `src/api/api-client.ts` para configuración de Axios.
+
+## 🧪 Desarrollo
+
+1. Asegúrate que el backend esté corriendo en `http://localhost:3000`
+2. Inicia el frontend: `npm run dev`
+3. Abre `http://localhost:5173` en el navegador
+4. Usa las credenciales de prueba para iniciar sesión
+
+## 📦 Variables de Entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```
+VITE_API_BASE_URL=http://localhost:3000/api/v1
+```
 import reactDom from 'eslint-plugin-react-dom'
 
 export default defineConfig([
