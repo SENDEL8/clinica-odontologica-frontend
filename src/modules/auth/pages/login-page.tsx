@@ -3,13 +3,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useNavigate } from 'react-router-dom';
-import { Mail, Lock, Loader2, AlertCircle } from 'lucide-react';
+import { User, Lock, Loader2, AlertCircle } from 'lucide-react';
 import { useAuthStore } from '../../../core/auth/auth.store';
 import apiClient from '../../../api/api-client';
 import type { LoginResponse } from '../../../core/auth/interfaces';
 
 const loginSchema = z.object({
-  email: z.string().email('Email inválido'),
+  nombre: z.string().min(1, 'El nombre de usuario es obligatorio'),
   password: z.string().min(6, 'La contraseña debe tener al menos 6 caracteres'),
 });
 
@@ -28,7 +28,7 @@ export default function LoginPage() {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
+      nombre: '',
       password: '',
     },
   });
@@ -79,23 +79,23 @@ export default function LoginPage() {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Correo Electrónico
+                Nombre de usuario
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                  <Mail className="h-5 w-5" />
+                  <User className="h-5 w-5" />
                 </div>
                 <input
-                  {...register('email')}
+                  {...register('nombre')}
                   type="text"
                   className={`block w-full pl-10 pr-3 py-2 border ${
-                    errors.email ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'
+                    errors.nombre ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'
                   } rounded-lg bg-white dark:bg-[#16171d] text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent sm:text-sm transition-all`}
-                  placeholder="usuario@ejemplo.com"
+                  placeholder="usuario"
                 />
               </div>
-              {errors.email && (
-                <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
+              {errors.nombre && (
+                <p className="mt-1 text-xs text-red-500">{errors.nombre.message}</p>
               )}
             </div>
 
